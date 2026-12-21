@@ -52,7 +52,7 @@ parameterset:
   #                                        # TO DO if all machines and environments have references then replace ref_system and ref_env by ${system_name} and ${env_str}
   - name: userInfo
     parameter:
-      - {name: branch_name, _: master}          # master, parallel-build-mvh
+      - {name: branch_name, _: master}          # master, parallel-build-mvh,icon-
       - {name: ref_branch, _: master}
       - {name: ref_env, _: jsc.2025.gnu.openmpi}                  # jsc.2025.gnu.openmpi, $env_str
       - {name: ref_system, _: JURECADC}               # JURECADC, $system_name
@@ -69,7 +69,7 @@ parameterset:
   - name: testcaseInfo
     parameter:
     - {name: WFE, _: TSMP2_workflow-engine}
-    - {name: branch_name_WFE, _: master}
+    - {name: branch_name_WFE, _: dev-rhombus-v3}                  # master, dev-rhombus-v3
     - {name: date_str, _: 20170701}
     - {name: date_rest_short, _: 20170702}
     - {name: date_rest_long, _: 2017-07-02}  
