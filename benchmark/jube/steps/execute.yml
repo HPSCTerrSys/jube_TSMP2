@@ -3,7 +3,12 @@ dos:
   - done_file: ${done_file}
     _: |
        if [[ -f $build_env_path ]]; then
+       
            git clone -b ${branch_name_WFE} https://github.com/HPSCTerrSys/TSMP2_workflow-engine.git ;
+           if [ $? -ne 0 ]; then
+               echo "ERROR: Failed to clone branch ${branch_name_WFE}. Branch may not exist in the repository."
+               exit 1
+           fi
            wfe_dir=$(realpath TSMP2_workflow-engine) ;
            mkdir -p TSMP2_workflow-engine/dta/forcing/eclm ;
            mkdir -p TSMP2_workflow-engine/dta/forcing/icon/latbc ;
